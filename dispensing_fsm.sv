@@ -10,7 +10,6 @@ module dispensing_fsm (
     output logic busy
 );
 
-    //state encoding
     typedef enum logic [2:0] {
         IDLE = 3'b000,
         CHECK_CANDY = 3'b001,
@@ -19,9 +18,10 @@ module dispensing_fsm (
         SETTLE = 3'b100,
         EMPTY = 3'b101,
         WAIT_RELEASE = 3'b110
-    } state_t;
+    } disp_state;
 
-    state_t current_state, next_state;
+    disp_state current_state = IDLE;
+    disp_state next_state = IDLE;
 
     //state transition logic
     always_ff @(posedge clk or posedge reset) begin
