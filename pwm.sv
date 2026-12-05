@@ -11,11 +11,12 @@ module PWM #(parameter int N = 8) // figure this out based on signal levels late
 
     assign sum = next + 1'b1;
     assign next = reset ? '0 : Q;
-    assign reset = period == Q;
-    assign pwm = duty > Q;
+
 
     always_ff @(posedge clk) begin
         Q <= sum;
+        pwm <= duty > Q;
+        reset <= period == Q;
     end
 
 endmodule

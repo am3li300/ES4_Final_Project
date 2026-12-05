@@ -1,0 +1,68 @@
+module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
+    input logic  clk,
+    input logic  enable,
+    output logic SD,
+    output logic music_pwm
+);
+
+    logic        held = '0;
+    logic        pause = '0;
+    logic        pause_held = '0;
+    logic        note_clk, note_clk_rise, 
+                 pause_clk, pause_clk_rise, 
+                 preset_addr;
+    logic [1:0]  note_clk_s, pause_clk_s;
+    logic [4:0]  note;
+    logic [5:0]  addr = '0;
+    logic [5:0]  next_addr, addr_in;
+    logic [18:0] period, duty;
+    logic [22:0] counter = '0;
+
+    assign duty = {8'b0, period[18:8]};
+
+    PWM19 pwm (.clk(clk), .period(period), .duty(duty), .pwm(music_pwm));
+    NOTES_MEM notes (.clk(clk), .addr(note[3:0]), .data(period));
+    MUSIC_MEM music (.clk(clk), .addr(addr), .data(note));
+
+
+    always_ff @(posedge clk) begin
+        counter <= counter + 1;
+        note_clk_s <= {note_clk_s[0], note_clk};
+        pause_clk_s <= {pause_clk_s[0], pause_clk};
+    end
+
+    assign note_clk = counter[22];
+    assign note_clk_rise = note_clk_s == 2'b01;
+
+    assign pause_clk = counter[17];
+    assign pause_clk_rise = pause_clk_s == 2'b01;
+
+    always_ff @(posedge clk) begin
+        if (note_clk_rise) begin
+            if (!note[4] | held) begin
+                addr <= addr == terminal_addr ? '0 : addr + 1;
+                held <= 1'b0;
+                pause <= 1'b1;
+                if (addr == terminal_addr) begin
+                    pause_held <= 1'b1;
+                end
+            end else begin
+                held <= 1'b1;
+            end
+        end
+
+        if (pause_clk_rise) begin
+            if (pause_held) begin
+                SD <= 1'b0;
+                pause <= 1'b1;
+                pause_held <= 1'b0;
+            end else if (pause) begin
+                SD <= 1'b0;
+                pause <= 1'b0;
+            end else begin
+                SD <= enable & 1'b1;
+            end
+        end
+    end
+
+endmodule

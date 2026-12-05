@@ -1,4 +1,6 @@
 module top (
+    output logic SD,
+    output logic music_pwm
 );
 
     logic clk;
@@ -11,5 +13,8 @@ module top (
         .CLKHFEN(1'b1), // Enable
         .CLKHF(clk) // Clock output
     );
+
+
+    MUSIC music (.clk(clk), .enable(1'b1), .SD(SD), .music_pwm(music_pwm));
 
 endmodule
