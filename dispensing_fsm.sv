@@ -4,11 +4,15 @@ module dispensing_fsm (
     input logic candy_present,
     input logic hand_detected,
     input logic motion_done,
+    input logic dispense_enable,
     output logic extend,
     output logic retract,
+    output logic busy,
     output logic [1:0] face,
-    output logic busy
+    output logic [2:0] state
 );
+
+    assign state = current_state;
 
     typedef enum logic [2:0] {
         IDLE = 3'b000,
@@ -58,10 +62,7 @@ module dispensing_fsm (
 
         case (current_state)
             IDLE: begin
-                if (!candy_present) begin
-                    next_state = EMPTY;
-                end
-                else if (hand_detected) begin
+                if (dispense_enable) begin
                     next_state = CHECK_CANDY;
                 end
                 else begin
@@ -73,12 +74,9 @@ module dispensing_fsm (
                 if (candy_present) begin
                     next_state = EXTEND;
                 end 
-                else if (hand_detected) begin
+                else begin
                     next_state = EMPTY;
                 end 
-                else begin
-                    next_state = IDLE;
-                end
             end
 
             EXTEND: begin
