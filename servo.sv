@@ -47,6 +47,6 @@ module servo (
   //500-2500 µs Pulse Width but ours is 0-150 degree so 0.5-2.167 ms * CLK f
   //If pushing: the wire is 1 for the first 2.17 ms of each frame, then 0 for the rest. The servo reads that 2.17 ms as 150°.
   //If not pushing: the wire is 1 for the first 0.5 ms of each frame, then 0 for the rest. The servo reads that 0.5 ms as 0°.
-    assign servo_out = pushing ? (pwm_counter < 104000) : (pwm_counter < 24000);
+    assign servo_out = pushing ? (pwm_counter < 24000) : (pwm_counter < 104000);
 
 endmodule
