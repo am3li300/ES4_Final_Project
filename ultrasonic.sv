@@ -24,12 +24,12 @@ module ultrasonic (
         echo_sync <= echo_meta;
     end
 
-    logic [21:0] echo_counter = 0;
+    logic [14:0] echo_counter = 0;
     logic echo_received = 0;
 
     always_ff @(posedge clk) begin
         if (echo_sync) begin
-            if (echo_counter < 27988) 
+            if (echo_counter < 27989) 
                 echo_counter <= echo_counter + 1;
         end
         else if (echo_counter != 0) begin
