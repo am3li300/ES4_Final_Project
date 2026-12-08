@@ -1,14 +1,12 @@
 module dispensing_fsm (
     input logic clk,
     input logic reset,
-    input logic candy_present,
     input logic hand_detected,
     input logic motion_done,
     input logic dispense_enable,
     output logic extend,
     output logic retract,
     output logic busy,
-    output logic [1:0] face,
     output logic [2:0] state
 );
 
@@ -55,7 +53,6 @@ module dispensing_fsm (
         //default outputs
         extend = 0;
         retract = 0;
-        face = 2'b00;
         busy = 0;
 
         case (current_state)
@@ -92,7 +89,6 @@ module dispensing_fsm (
 
             SETTLE: begin
                 busy = 1;
-                face = 2'b01;
 
                 if (counter < 96_000_000 - 1) begin
                     next_state = SETTLE;
