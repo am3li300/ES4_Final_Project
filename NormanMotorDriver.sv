@@ -60,7 +60,7 @@ module motor_driver (
         end
     end
 
-    //
+    //This part is a little confusing for me with the duty cycle
 
     logic reverse;
     logic[7:0] duty;
