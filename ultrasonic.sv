@@ -1,3 +1,5 @@
+`default_nettype none
+
 module ultrasonic (
     input logic clk,
     input logic echo,

@@ -1,3 +1,5 @@
+`default_nettype none
+
 module MOVE_FSM (
     input logic clk,
     input logic[7:0] buttons, //changed to 8 instead of 1, NES has 8 buttons

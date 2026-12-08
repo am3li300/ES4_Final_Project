@@ -1,3 +1,5 @@
+`default_nettype none
+
 module dispensing_fsm (
     input logic clk,
     input logic reset,

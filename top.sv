@@ -1,6 +1,8 @@
+`default_nettype none
+
 module top (
     output logic SD,
-    output logic music_pwm
+    output logic music_pwm,
 
     //Norman's motor stuff
     //NES controller 

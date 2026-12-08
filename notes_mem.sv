@@ -1,3 +1,5 @@
+`default_nettype none
+
 module NOTES_MEM (
     input logic         clk,
     input logic  [3:0]  addr,

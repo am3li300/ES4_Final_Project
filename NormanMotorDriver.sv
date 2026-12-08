@@ -1,3 +1,5 @@
+`default_nettype none
+
 //Motor Driver Logic for one wheel
 //Driver pinout: https://rocelec.widen.net/view/pdf/wkqukq8bwz/slrs008d.pdf?t.download=true&u=5oefqw
 
@@ -52,7 +54,7 @@ module motor_driver #(
         if (rst) begin 
             pre_cnt <= '0;
             pwm_cnt <= '0;
-        end else if (pre_cnt == PRESCALE - 1) begin
+        end else if (32'(pre_cnt) == PRESCALE - 1) begin
             pre_cnt <= '0;
             pwm_cnt <= pwm_cnt + 1'b1;
         end else begin

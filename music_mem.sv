@@ -1,3 +1,5 @@
+`default_nettype none
+
 module MUSIC_MEM (
     input logic         clk,
     input logic  [5:0]  addr,

@@ -1,3 +1,5 @@
+`default_nettype none
+
 module NES_input (
     input logic clk,
     input logic data,

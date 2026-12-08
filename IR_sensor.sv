@@ -1,3 +1,5 @@
+`default_nettype none
+
 module IR_sensor (
     input logic clk,
     input logic sensor,

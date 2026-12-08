@@ -1,3 +1,5 @@
+`default_nettype none
+
 module PWM19 #(parameter int N = 19)
 ( 
     input logic clk,

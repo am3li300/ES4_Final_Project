@@ -1,3 +1,5 @@
+`default_nettype none
+
 module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
     input logic  clk,
     input logic  enable,

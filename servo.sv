@@ -1,3 +1,5 @@
+`default_nettype none
+
 // 48 MHz clock. One wave = push out 600 ms(Why This Value its just random to give time for servo), pull back 600 ms, then ready again.
 module servo (
     input  logic clk,             // 48 MHz clock

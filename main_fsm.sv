@@ -1,3 +1,5 @@
+`default_nettype none
+
 module MAIN_FSM 
 #(
     parameter logic [2:0] IDLE = 3'b000, 

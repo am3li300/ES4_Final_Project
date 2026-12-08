@@ -1,3 +1,5 @@
+`default_nettype none
+
 module PWM #(parameter int N = 8) // figure this out based on signal levels later
 ( 
     input logic clk,
