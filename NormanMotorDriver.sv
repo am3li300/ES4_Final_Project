@@ -13,27 +13,27 @@
 
 // EN IN1 IN2 Motor
 //  0  x   x  free spin
-//  1  1   1  forward
+//  1  1   0  forward
 //  1  0   1  reverse
 //  1  0   0  brake
 //
 
 
-module motor_driver (
+module motor_driver #(
     //parameter variable just sets the variable as a blueprint so that it can't be changed later on
     //assuming 48MHz based on top.sv
-    parameter int CLK_HZ = 48000000
+    parameter int CLK_HZ = 48000000,
 
     //Bipolar drivers usually accept around ~4k hz based on a quick google search
-    parameter int PWM_HZ = 4000
+    parameter int PWM_HZ = 4000,
     parameter bit INVERT = 1'b0
 
 ) (
     input logic clk,
     input logic rst,
     input logic signed [8:0] speed, //-255 to +255 standard to include both forward and reverse movement
-    output logic en // Enable pins
-    output logic in1 // 1A 
+    output logic en, // Enable pins
+    output logic in1, // 1A 
     output logic in2 // 2A 
 );
     //not really sure how the logic here works, but claude says that it successfully splits the pwm period into 256 steps, which is what we need
@@ -41,8 +41,8 @@ module motor_driver (
     localparam int PRESCALE = (CLK_HZ / (PWM_HZ * 256)) < 1 ? 1 : (CLK_HZ / (PWM_HZ * 256));
 
     //48 000 000 / (4000 * 256) = 46.875 // number of clock cycles that fit in one step
-    // 48 000 000 / (46 * 256) = 4076 MHz in reality because of rounding, fine for us
-    logic 
+    // 48 000 000 / (46 * 256) = 4076 Hz in reality because of rounding, fine for us
+
     //length of prescale + 1 
     logic [$clog2(PRESCALE+1)-1:0] pre_cnt;
     logic[7:0] pwm_cnt; //8 bits for 256 steps

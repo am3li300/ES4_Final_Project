@@ -30,9 +30,10 @@ module NES_input (
         clk_NES_s <= {clk_NES_s[1:0], clk_NES};
         data_s <= {data_s[1:0], data};
     end
-
-    logic posedge_clk_NES = (clk_NES_s[2:1] == 2'b01);
-    logic posedge_latch = (latch_s[2:1] == 2'b01);
+    //changed logic -> wire since logic will assign the wires with only their first value.
+    //alternative is just making the logic variable and using 'assign'
+    wire posedge_clk_NES = (clk_NES_s[2:1] == 2'b01);
+    wire posedge_latch = (latch_s[2:1] == 2'b01);
 
     always_ff @(posedge clk) begin
         if (posedge_clk_NES) begin
