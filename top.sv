@@ -18,6 +18,12 @@ module top (
     output logic r_in1,
     output logic r_in2
 
+    //ultrasonic sensor
+    input logic echo,
+    output logic trig,
+
+    //IR sensor
+    input logic ir_sensor
 
 );
 
@@ -27,6 +33,33 @@ module top (
     logic [2:0] move_state;
 
     logic clk;
+
+    //SCREEN INTERNAL SIGNALS
+    logic empty;
+
+    //SPI signals
+    logic spi_start;
+    logic spi_busy;
+    logic spi_done;
+    logic [7:0] spi_data;
+
+    //ROM signals
+    logic [9:0] rom_addr;
+    logic [7:0] rom_data;
+    logic rom_empty;
+
+    //startup reset
+    logic reset;
+    logic [3:0] reset_pipe = 4'b1111;
+
+    always_ff @(posedge clk) begin
+        reset_pipe <= {reset_pipe[2:0], 1'b0};
+    end
+
+    assign reset = reset_pipe[3];
+
+    //ultrasonic detection
+    logic hand_detected;
 
     // 48MHz clock
     SB_HFOSC #(
@@ -77,6 +110,57 @@ module top (
         .in2   (r_in2)
     );
 
+    //IR sensor
+    IR_sensor ir_inst (
+        .clk(clk),
+        .sensor(ir_sensor),
+        .empty(empty)
+    );
 
+    //ultrasonic sensor
+    ultrasonic us (
+        .clk(clk),
+        .echo(echo),
+        .trig(trig),
+        .hand_detected(hand_detected)
+    );
     
+
+    //SPI module
+    spi spi_inst (
+        .clk(clk),
+        .reset(reset),
+        .start(spi_start),
+        .data(spi_data),
+        .scl(scl),
+        .sda(sda),
+        .cs(cs),
+        .busy(spi_busy),
+        .done(spi_done)
+    );
+
+    //face ROM
+    face_rom rom_inst (
+        .clk(clk),
+        .empty(rom_empty),
+        .addr(rom_addr),
+        .data(rom_data)
+    );
+
+    //OLED controller
+    OLED_Controller oled_inst (
+        .clk(clk),
+        .reset(reset),
+        .empty(empty),
+        .spi_busy(spi_busy),
+        .spi_done(spi_done),
+        .spi_start(spi_start),
+        .spi_data(spi_data),
+        .dc(dc),
+        .rst(rst),
+        .rom_data(rom_data),
+        .rom_addr(rom_addr),
+        .rom_empty(rom_empty)
+    );
+
 endmodule
