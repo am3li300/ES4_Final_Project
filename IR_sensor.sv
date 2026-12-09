@@ -3,7 +3,7 @@
 module IR_sensor (
     input logic clk,
     input logic sensor,
-    output logic empty
+    output logic clear
 );
 
     logic s_meta = 1'b1;
@@ -14,6 +14,6 @@ module IR_sensor (
         s_sync <= s_meta;
     end
 
-    assign empty = s_sync;
+    assign clear = s_sync;
 
 endmodule

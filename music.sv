@@ -17,12 +17,12 @@ module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
     logic [4:0]  note;
     logic [5:0]  addr = '0;
     logic [5:0]  next_addr, addr_in;
-    logic [18:0] period, duty;
+    logic [19:0] period, duty;
     logic [22:0] counter = '0;
 
-    assign duty = {8'b0, period[18:8]};
+    assign duty = {8'b0, period[19:8]};
 
-    PWM19 pwm (.clk(clk), .period(period), .duty(duty), .pwm(music_pwm));
+    PWM20 pwm (.clk(clk), .period(period), .duty(duty), .pwm(music_pwm));
     NOTES_MEM notes (.clk(clk), .addr(note[3:0]), .data(period));
     MUSIC_MEM music (.clk(clk), .addr(addr), .data(note));
 

@@ -3,7 +3,7 @@
 module NOTES_MEM (
     input logic         clk,
     input logic  [3:0]  addr,
-    output logic [18:0] data
+    output logic [19:0] data
 );
 
     typedef enum logic [3:0] { 
@@ -18,7 +18,7 @@ module NOTES_MEM (
         C       = 4'b1000
     } note;
 
-    logic [18:0] comb_data;
+    logic [19:0] comb_data;
 
     always_ff @(posedge clk) begin
         data <= comb_data;
@@ -26,15 +26,15 @@ module NOTES_MEM (
 
     always_comb begin
         case (addr)
-            HIGH_F  : comb_data = 19'd68723;
-            HIGH_Eb : comb_data = 19'd77139;
-            HIGH_C  : comb_data = 19'd91734;
-            Bb      : comb_data = 19'd102969;
-            Ab      : comb_data = 19'd115579;
-            F       : comb_data = 19'd137445;
-            Eb      : comb_data = 19'd154276;
-            Db      : comb_data = 19'd173173;
-            C       : comb_data = 19'd183465;
+            HIGH_F  : comb_data = 20'd68723;
+            HIGH_Eb : comb_data = 20'd77139;
+            HIGH_C  : comb_data = 20'd91734;
+            Bb      : comb_data = 20'd102969;
+            Ab      : comb_data = 20'd115579;
+            F       : comb_data = 20'd137445;
+            Eb      : comb_data = 20'd154276;
+            Db      : comb_data = 20'd173173;
+            C       : comb_data = 20'd183465;
             default : comb_data = '0;
         endcase
     end

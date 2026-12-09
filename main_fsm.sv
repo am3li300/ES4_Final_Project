@@ -3,12 +3,12 @@
 module MAIN_FSM 
 #(
     parameter logic [2:0] IDLE = 3'b000, 
-    parameter logic [2:0] WAIT_RELEASE = 3'b110 // update this if it changes
+    parameter logic [1:0] WAIT_RELEASE = 2'b11
 ) (
     input logic clk,
     input logic wave,
     input logic [2:0] move_state, // MAKE SURE THESE ARE THE RIGHT SIZE
-    input logic [2:0] disp_state,
+    input logic [1:0] disp_state,
     input logic empty,
     input logic done,
     output logic move_enable,

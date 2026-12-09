@@ -1,2 +1,13 @@
 set_io SD 10
 set_io music_pwm 20
+
+
+set_io l_en 28
+set_io l_in1 38
+set_io l_in2 42
+
+set_io ir_in 46
+set_io empty 47
+
+set_io servo_out 23
+set_io -pullup yes button 25
