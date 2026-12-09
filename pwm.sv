@@ -10,10 +10,6 @@ module PWM #(parameter int N = 8) // figure this out based on signal levels late
     
     logic [N-1:0] pwm_counter;
 
-    assign sum = next + 1'b1;
-    assign next = reset ? '0 : Q;
-
-
     always_ff @(posedge clk) begin
         if (pwm_counter == period)
             pwm_counter <= 0;
