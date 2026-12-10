@@ -1,13 +1,10 @@
 `default_nettype none
 
 module top (
-    output logic empty, // just for testing
-    input logic ir_in,
-
-    input logic button,
+    // servo
     output logic servo_out,
 
-
+    // music
     output logic SD,
     output logic music_pwm,
 
@@ -19,7 +16,7 @@ module top (
     //Left Motor
     output logic l_en, //driver pin 1 (1, 2 en)
     output logic l_in1, //driver pin 2 (1a)
-    output logic l_in2 //driver pin 7 (2a)
+    output logic l_in2, //driver pin 7 (2a)
     //Right Motor
     // output logic r_en,
     // output logic r_in1,
@@ -30,7 +27,7 @@ module top (
     output logic trig,
 
     //IR sensor
-    input logic ir_sensor
+    input logic ir_in,
 
 );
 
@@ -41,21 +38,20 @@ module top (
 
     logic clk;
 
-    //SCREEN INTERNAL SIGNALS
-    logic empty;
+                         /* SCREEN INTERNAL SIGNALS */
 
-    //SPI signals
+    // SPI signals
     logic spi_start;
     logic spi_busy;
     logic spi_done;
     logic [7:0] spi_data;
 
-    //ROM signals
+    // ROM signals
     logic [9:0] rom_addr;
     logic [7:0] rom_data;
     logic rom_empty;
 
-    //startup reset
+    // startup reset
     logic reset;
     logic [3:0] reset_pipe = 4'b1111;
 
@@ -65,8 +61,14 @@ module top (
 
     assign reset = reset_pipe[3];
 
-    //ultrasonic detection
-    logic hand_detected;
+    // ultrasonic
+    logic wave;
+
+    // ir
+    logic clear;
+    logic empty;
+    assign empty_out = empty;
+    assign clear_out = clear;
 
     //48MHz clock
     SB_HFOSC #(
@@ -77,17 +79,47 @@ module top (
         .CLKHF(clk) // Clock output
     );
 
-    logic clear;
+    logic move_enable, disp_enable;
     logic [1:0] disp_state;
 
-    MUSIC music (.clk(clk), .enable(1'b1), .SD(SD), .music_pwm(music_pwm));
+    MAIN_FSM main (
+        .clk(clk),
+        .wave(wave),
+        .move_state(3'b000),
+        .disp_state(disp_state),
+        .empty(empty),
+        .move_enable(move_enable),
+        .disp_enable(disp_enable)
+    );
 
-    IR_sensor ir (.clk(clk), .sensor(ir_in), .clear(clear));
+    DISPENSE_FSM dispense (
+        .clk(clk), 
+        .enable(disp_enable), 
+        .servo_pwm(servo_out), 
+        .state(disp_state));
 
-    DISPENSE_FSM fsm (.clk(clk), .enable(!button), .servo_pwm(servo_out), .state(disp_state));
+    MUSIC music (
+        .clk(clk), 
+        .enable(1'b1), 
+        .SD(SD), 
+        .music_pwm(music_pwm));
+
+    IR_sensor ir (
+        .clk(clk), 
+        .sensor(ir_in), 
+        .clear(clear));
+
+    ULTRASONIC us (
+        .clk(clk),
+        .echo(echo),
+        .trig(trig),
+        .wave(wave)
+    );
 
     always_ff @(posedge clk) begin
-        if (disp_state == 2'b11) // maybe need to add another condition later so that it checks once on power on?
+        if (disp_state == 2'b11)
+            empty <= clear;
+        else if (disp_state == 2'b00)
             empty <= clear;
     end
 

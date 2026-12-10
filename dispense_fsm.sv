@@ -22,7 +22,7 @@ module DISPENSE_FSM #(
     } disp_state;
 
     disp_state curr_state = IDLE;
-    disp_state next_state = IDLE;
+    disp_state next_state;
 
     assign state = curr_state;
 
@@ -33,7 +33,7 @@ module DISPENSE_FSM #(
 
     /* servo variable and module */
 
-    logic [19:0] servo_duty   = '0;
+    logic [19:0] servo_duty;
 
     PWM20 pwm (.clk(clk), .period(servo_period), .duty(servo_duty), 
                .pwm(servo_pwm));
