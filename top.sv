@@ -1,13 +1,10 @@
 `default_nettype none
 
 module top (
-    output logic empty, // just for testing
-    input logic ir_in,
-
-    input logic button,
+    // servo
     output logic servo_out,
 
-
+    // music
     output logic SD,
     output logic music_pwm,
 
@@ -19,7 +16,7 @@ module top (
     //Left Motor
     output logic l_en, //driver pin 1 (1, 2 en)
     output logic l_in1, //driver pin 2 (1a)
-    output logic l_in2 //driver pin 7 (2a)
+    output logic l_in2, //driver pin 7 (2a)
     //Right Motor
     // output logic r_en,
     // output logic r_in1,
@@ -30,7 +27,7 @@ module top (
     output logic trig,
 
     //IR sensor
-    input logic ir_sensor
+    input logic ir_in,
 
 );
 
@@ -41,21 +38,20 @@ module top (
 
     logic clk;
 
-    //SCREEN INTERNAL SIGNALS
-    logic empty;
+                         /* SCREEN INTERNAL SIGNALS */
 
-    //SPI signals
+    // SPI signals
     logic spi_start;
     logic spi_busy;
     logic spi_done;
     logic [7:0] spi_data;
 
-    //ROM signals
+    // ROM signals
     logic [9:0] rom_addr;
     logic [7:0] rom_data;
     logic rom_empty;
 
-    //startup reset
+    // startup reset
     logic reset;
     logic [3:0] reset_pipe = 4'b1111;
 
@@ -65,8 +61,12 @@ module top (
 
     assign reset = reset_pipe[3];
 
-    //ultrasonic detection
+    // ultrasonic
     logic hand_detected;
+
+    // ir
+    logic clear;
+    logic empty;
 
     // 48MHz clock
     SB_HFOSC #(
@@ -77,14 +77,31 @@ module top (
         .CLKHF(clk) // Clock output
     );
 
-    logic clear;
     logic [1:0] disp_state;
 
-    MUSIC music (.clk(clk), .enable(1'b1), .SD(SD), .music_pwm(music_pwm));
+    MUSIC music (
+        .clk(clk), 
+        .enable(1'b1), 
+        .SD(SD), 
+        .music_pwm(music_pwm));
 
-    IR_sensor ir (.clk(clk), .sensor(ir_in), .clear(clear));
+    IR_sensor ir (
+        .clk(clk), 
+        .sensor(ir_in), 
+        .clear(clear));
 
-    DISPENSE_FSM fsm (.clk(clk), .enable(!button), .servo_pwm(servo_out), .state(disp_state));
+    DISPENSE_FSM fsm (
+        .clk(clk), 
+        .enable(hand_detected), 
+        .servo_pwm(servo_out), 
+        .state(disp_state));
+
+    ULTRASONIC us (
+        .clk(clk),
+        .echo(echo),
+        .trig(trig),
+        .wave(hand_detected)
+    );
 
     always_ff @(posedge clk) begin
         if (disp_state == 2'b11) // maybe need to add another condition later so that it checks once on power on?
@@ -129,58 +146,43 @@ module top (
     //     .in1   (r_in1),
     //     .in2   (r_in2)
     // );
-
-    //IR sensor
-    IR_sensor ir_inst (
-        .clk(clk),
-        .sensor(ir_sensor),
-        .empty(empty)
-    );
-
-    //ultrasonic sensor
-    ultrasonic us (
-        .clk(clk),
-        .echo(echo),
-        .trig(trig),
-        .hand_detected(hand_detected)
-    );
     
 
-    //SPI module
-    spi spi_inst (
-        .clk(clk),
-        .reset(reset),
-        .start(spi_start),
-        .data(spi_data),
-        .scl(scl),
-        .sda(sda),
-        .cs(cs),
-        .busy(spi_busy),
-        .done(spi_done)
-    );
+    // //SPI module
+    // spi spi_inst (
+    //     .clk(clk),
+    //     .reset(reset),
+    //     .start(spi_start),
+    //     .data(spi_data),
+    //     .scl(scl),
+    //     .sda(sda),
+    //     .cs(cs),
+    //     .busy(spi_busy),
+    //     .done(spi_done)
+    // );
 
-    //face ROM
-    face_rom rom_inst (
-        .clk(clk),
-        .empty(rom_empty),
-        .addr(rom_addr),
-        .data(rom_data)
-    );
+    // //face ROM
+    // face_rom rom_inst (
+    //     .clk(clk),
+    //     .empty(rom_empty),
+    //     .addr(rom_addr),
+    //     .data(rom_data)
+    // );
 
-    //OLED controller
-    OLED_Controller oled_inst (
-        .clk(clk),
-        .reset(reset),
-        .empty(empty),
-        .spi_busy(spi_busy),
-        .spi_done(spi_done),
-        .spi_start(spi_start),
-        .spi_data(spi_data),
-        .dc(dc),
-        .rst(rst),
-        .rom_data(rom_data),
-        .rom_addr(rom_addr),
-        .rom_empty(rom_empty)
-    );
+    // //OLED controller
+    // OLED_Controller oled_inst (
+    //     .clk(clk),
+    //     .reset(reset),
+    //     .empty(empty),
+    //     .spi_busy(spi_busy),
+    //     .spi_done(spi_done),
+    //     .spi_start(spi_start),
+    //     .spi_data(spi_data),
+    //     .dc(dc),
+    //     .rst(rst),
+    //     .rom_data(rom_data),
+    //     .rom_addr(rom_addr),
+    //     .rom_empty(rom_empty)
+    // );
 
 endmodule
