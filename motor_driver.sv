@@ -18,8 +18,6 @@
 //  1  1   0  forward
 //  1  0   1  reverse
 //  1  0   0  brake
-//
-
 
 module motor_driver #(
     //parameter variable just sets the variable as a blueprint so that it can't be changed later on
@@ -87,7 +85,3 @@ module motor_driver #(
     end
 
 endmodule
-
-
-
-

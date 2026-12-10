@@ -68,7 +68,7 @@ module top (
     //ultrasonic detection
     logic hand_detected;
 
-    // 48MHz clock
+    //48MHz clock
     SB_HFOSC #(
         .CLKHF_DIV("0b00")
     ) osc (
@@ -91,44 +91,46 @@ module top (
             empty <= clear;
     end
 
-    //Norman inserting modules
+    NES_input nes(
+        .clk (clk),
+        .data (nes_data),
+        .latch (nes_latch),
+        .clk_NES (nes_clk),
+        .buttons (buttons)
+    );
 
-    // NES_input nes(
-    //     .clk (clk),
-    //     .data (nes_data),
-    //     .latch (nes_latch),
-    //     .clk_NES (nes_clk),
-    //     .buttons (buttons)
-    // );
+    MOVE_FSM move(
+        .clk (clk),
+        .buttons (buttons),
+        .move_enable (1'b1),
+        .left_speed (left_speed),
+        .right_speed (right_speed),
+        .state (move_state)
+    );
 
-    // MOVE_FSM move(
-    //     .clk (clk),
-    //     .buttons (buttons),
-    //     .move_enable (1'b1),
-    //     .left_speed (left_speed),
-    //     .right_speed (right_speed),
-    //     .state (move_state)
-    // );
+    //left motor
+    motor_driver #(
+        .INVERT(1'b0)
+    ) left_motor (
+        .clk(clk),
+        .rst(reset),
+        .speed(l_speed),
+        .en(l_en),
+        .in1(l_in1),
+        .in2(l_in2)
+    );
 
-    // assign left_speed = 9'h1FF;
-
-    // motor_driver #(.INVERT(1'b0)) left_motor (
-    //     .clk   (clk),
-    //     .rst   (1'b0),
-    //     .speed (left_speed),
-    //     .en    (l_en),
-    //     .in1   (l_in1),
-    //     .in2   (l_in2)
-    // );
-
-    // motor_driver #(.INVERT(1'b1)) right_motor (
-    //     .clk   (clk),
-    //     .rst   (1'b0),
-    //     .speed (right_speed),
-    //     .en    (r_en),
-    //     .in1   (r_in1),
-    //     .in2   (r_in2)
-    // );
+    //right motor
+    motor_driver #(
+        .INVERT(1'b1)
+    ) right_motor (
+        .clk(clk),
+        .rst(reset),
+        .speed(r_speed),
+        .en(r_en),
+        .in1(r_in1),
+        .in2(r_in2)
+    );
 
     //IR sensor
     IR_sensor ir_inst (
@@ -144,7 +146,6 @@ module top (
         .trig(trig),
         .hand_detected(hand_detected)
     );
-    
 
     //SPI module
     spi spi_inst (
