@@ -1,10 +1,6 @@
 `default_nettype none
 
 module top (
-    // testing
-    output logic empty_out,
-    output logic clear_out,
-
     // servo
     output logic servo_out,
 
