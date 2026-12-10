@@ -10,9 +10,8 @@ module MAIN_FSM
     input logic [2:0] move_state, // MAKE SURE THESE ARE THE RIGHT SIZE
     input logic [1:0] disp_state,
     input logic empty,
-    input logic done,
     output logic move_enable,
-    output logic dispense_enable
+    output logic disp_enable
 );
 
     typedef enum logic { 
@@ -32,7 +31,7 @@ module MAIN_FSM
                 else begin
                     next_state = MOVE;
                 end
-                dispense_enable = 1'b0;
+                disp_enable = 1'b0;
                 move_enable = 1'b1;
             end
             DISPENSE : begin
@@ -42,7 +41,7 @@ module MAIN_FSM
                 else begin
                     next_state = DISPENSE;
                 end
-                dispense_enable = 1'b1;
+                disp_enable = 1'b1;
                 move_enable = 1'b0;
             end
         endcase

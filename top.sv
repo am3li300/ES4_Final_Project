@@ -1,6 +1,10 @@
 `default_nettype none
 
 module top (
+    // testing
+    output logic empty_out,
+    output logic clear_out,
+
     // servo
     output logic servo_out,
 
@@ -62,11 +66,13 @@ module top (
     assign reset = reset_pipe[3];
 
     // ultrasonic
-    logic hand_detected;
+    logic wave;
 
     // ir
     logic clear;
     logic empty;
+    assign empty_out = empty;
+    assign clear_out = clear;
 
     // 48MHz clock
     SB_HFOSC #(
@@ -77,7 +83,24 @@ module top (
         .CLKHF(clk) // Clock output
     );
 
+    logic move_enable, disp_enable;
     logic [1:0] disp_state;
+
+    MAIN_FSM main (
+        .clk(clk),
+        .wave(wave),
+        .move_state(3'b000),
+        .disp_state(disp_state),
+        .empty(empty),
+        .move_enable(move_enable),
+        .disp_enable(disp_enable)
+    );
+
+    DISPENSE_FSM dispense (
+        .clk(clk), 
+        .enable(disp_enable), 
+        .servo_pwm(servo_out), 
+        .state(disp_state));
 
     MUSIC music (
         .clk(clk), 
@@ -90,21 +113,17 @@ module top (
         .sensor(ir_in), 
         .clear(clear));
 
-    DISPENSE_FSM fsm (
-        .clk(clk), 
-        .enable(hand_detected), 
-        .servo_pwm(servo_out), 
-        .state(disp_state));
-
     ULTRASONIC us (
         .clk(clk),
         .echo(echo),
         .trig(trig),
-        .wave(hand_detected)
+        .wave(wave)
     );
 
     always_ff @(posedge clk) begin
-        if (disp_state == 2'b11) // maybe need to add another condition later so that it checks once on power on?
+        if (disp_state == 2'b11)
+            empty <= clear;
+        else if (disp_state == 2'b00)
             empty <= clear;
     end
 
