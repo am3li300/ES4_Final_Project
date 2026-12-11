@@ -1,13 +1,21 @@
 set_io SD 10
 set_io music_pwm 20
 
-set_io r_in1 47
-set_io r_in2 45
-set_io r_en 46
+set_io back_r_in1 42
+set_io back_r_in2 38
+set_io back_r_en 28
 
-set_io l_in1 42
-set_io l_in2 38
-set_io l_en 36
+set_io back_l_in1 34
+set_io back_l_in2 43
+set_io back_l_en 36
+
+set_io front_r_in1 42
+set_io front_r_in2 38
+set_io front_r_en 28
+
+set_io front_l_in1 43
+set_io front_l_in2 48
+set_io front_l_en 45
 
 set_io ir_in 46
 
