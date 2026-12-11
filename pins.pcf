@@ -1,19 +1,27 @@
 set_io SD 10
 set_io music_pwm 20
 
-set_io back_r_in1 42
-set_io back_r_in2 38
-set_io back_r_en 28
+//back_right_m1 --> 1Y --> 1A --> GPIO 46
+set_io back_r_in1 46
+//back_right_m2 --> 2Y --> 2A --> GPIO 47
+set_io back_r_in2 47
+set_io back_r_en 2
 
-set_io back_l_in1 34
-set_io back_l_in2 43
-set_io back_l_en 36
+//back_left_m1 --> 3Y --> 3A --> GPIO 42
+set_io back_l_in1 42
+////back_left_m2 --> 4Y --> 4A --> GPIO 38
+set_io back_l_in2 38
+set_io back_l_en 28
 
+//front_right_m1 --> 1Y --> 1A --> GPIO 48
 set_io front_r_in1 42
+//front_right_m2 --> 2Y --> 2A --> GPIO 3
 set_io front_r_in2 38
 set_io front_r_en 28
 
-set_io front_l_in1 43
+//front_left_m1 --> 3Y --> 3A --> GPIO 36
+set_io front_l_in1 3
+//front_left_m2 --> 4Y --> 4A --> GPIO 43
 set_io front_l_in2 48
 set_io front_l_en 45
 
