@@ -26,8 +26,8 @@ module MOVE_FSM (
     
     //big bro claude made this, no clue what this equals to lmao
     //Basically a signed decimel "Starting guess" value that we can adjust to determine our forward/back speed and turning speed.
-    localparam logic signed [8:0] DRIVE = 9'sd160;   // straight-line speed, 0..255
-    localparam logic signed [8:0] SPIN  = 9'sd140;   // turning speed
+    localparam logic signed [8:0] DRIVE = 9'sd255;   // straight-line speed, 0..255
+    localparam logic signed [8:0] SPIN  = 9'sd255;   // turning speed
 
     move_state curr_state = IDLE;
     move_state next_state;
@@ -36,7 +36,7 @@ module MOVE_FSM (
     always_comb begin
         //linking buttons to states
         next_state = IDLE;
-        if (move_enable) begin
+        if (move_enable && !(buttons[3] == 1'b0 && buttons[2] == 1'b0)) begin
             casez (buttons)
                 8'b????0??? : next_state = FORWARD;
                 8'b????10?? : next_state = BACKWARD;
