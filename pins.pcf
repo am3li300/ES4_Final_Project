@@ -14,16 +14,16 @@ set_io back_l_in2 38
 set_io back_l_en 28
 
 //front_right_m1 --> 1Y --> 1A --> GPIO 48
-set_io front_r_in1 42
+set_io front_r_in1 48
 //front_right_m2 --> 2Y --> 2A --> GPIO 3
-set_io front_r_in2 38
-set_io front_r_en 28
+set_io front_r_in2 3
+set_io front_r_en 45
 
 //front_left_m1 --> 3Y --> 3A --> GPIO 36
-set_io front_l_in1 3
+set_io front_l_in1 36
 //front_left_m2 --> 4Y --> 4A --> GPIO 43
-set_io front_l_in2 48
-set_io front_l_en 45
+set_io front_l_in2 43
+set_io front_l_en 34
 
 set_io ir_in 46
 
