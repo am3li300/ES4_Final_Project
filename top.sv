@@ -28,9 +28,19 @@ module top (
     output logic front_r_in1,
     output logic front_r_in2,
 
-    //IR sensor
+    // IR sensor
     input logic ir_in,
 
+    // servo
+    output logic servo_out,
+
+    // music
+    output logic SD,
+    output logic music_pwm,
+
+    // ultrasonic
+    input logic echo,
+    output logic trig
 );
 
     // startup reset
@@ -109,53 +119,53 @@ module top (
 
                              /* SCREEN INTERNAL SIGNALS */
 
-    // SPI signals
-    logic spi_start;
-    logic spi_busy;
-    logic spi_done;
-    logic [7:0] spi_data;
+    // // SPI signals
+    // logic spi_start;
+    // logic spi_busy;
+    // logic spi_done;
+    // logic [7:0] spi_data;
 
-    // ROM signals
-    logic [9:0] rom_addr;
-    logic [7:0] rom_data;
-    logic rom_empty;
+    // // ROM signals
+    // logic [9:0] rom_addr;
+    // logic [7:0] rom_data;
+    // logic rom_empty;
 
-    //SPI module
-    spi spi_inst (
-        .clk(clk),
-        .reset(reset),
-        .start(spi_start),
-        .data(spi_data),
-        .scl(scl),
-        .sda(sda),
-        .cs(cs),
-        .busy(spi_busy),
-        .done(spi_done)
-    );
+    // //SPI module
+    // spi spi_inst (
+    //     .clk(clk),
+    //     .reset(reset),
+    //     .start(spi_start),
+    //     .data(spi_data),
+    //     .scl(scl),
+    //     .sda(sda),
+    //     .cs(cs),
+    //     .busy(spi_busy),
+    //     .done(spi_done)
+    // );
 
-    //face ROM
-    face_rom rom_inst (
-        .clk(clk),
-        .empty(rom_empty),
-        .addr(rom_addr),
-        .data(rom_data)
-    );
+    // //face ROM
+    // face_rom rom_inst (
+    //     .clk(clk),
+    //     .empty(rom_empty),
+    //     .addr(rom_addr),
+    //     .data(rom_data)
+    // );
 
-    //OLED controller
-    OLED_Controller oled_inst (
-        .clk(clk),
-        .reset(reset),
-        .empty(empty),
-        .spi_busy(spi_busy),
-        .spi_done(spi_done),
-        .spi_start(spi_start),
-        .spi_data(spi_data),
-        .dc(dc),
-        .rst(rst),
-        .rom_data(rom_data),
-        .rom_addr(rom_addr),
-        .rom_empty(rom_empty)
-    );
+    // //OLED controller
+    // OLED_Controller oled_inst (
+    //     .clk(clk),
+    //     .reset(reset),
+    //     .empty(empty),
+    //     .spi_busy(spi_busy),
+    //     .spi_done(spi_done),
+    //     .spi_start(spi_start),
+    //     .spi_data(spi_data),
+    //     .dc(dc),
+    //     .rst(rst),
+    //     .rom_data(rom_data),
+    //     .rom_addr(rom_addr),
+    //     .rom_empty(rom_empty)
+    // );
 
     //Norman inserting modules
 
@@ -183,14 +193,14 @@ module top (
         .en(back_l_en), .in1(back_l_in1), .in2(back_l_in2)
     );
 
-    motor_driver #(.INVERT(1'b1)) back_right_motor (
-        .clk(clk), .rst(reset), .speed(right_speed),
-        .en(back_r_en), .in1(back_r_in1), .in2(back_r_in2)
-    );
-
     motor_driver #(.INVERT(1'b0)) front_left_motor (
         .clk(clk), .rst(reset), .speed(left_speed),
         .en(front_l_en), .in1(front_l_in1), .in2(front_l_in2)
+    );
+
+    motor_driver #(.INVERT(1'b1)) back_right_motor (
+        .clk(clk), .rst(reset), .speed(right_speed),
+        .en(back_r_en), .in1(back_r_in1), .in2(back_r_in2)
     );
 
     motor_driver #(.INVERT(1'b1)) front_right_motor (

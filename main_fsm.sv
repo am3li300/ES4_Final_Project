@@ -20,9 +20,13 @@ module MAIN_FSM
     } state_t;
 
     state_t curr_state = MOVE;
-    state_t next_state = MOVE;
+    state_t next_state;
 
     always_comb begin
+        next_state = curr_state;
+        disp_enable = 1'b0;
+        move_enable = 1'b0;
+
         case (curr_state)
             MOVE : begin
                 if (wave & (move_state == IDLE) & !empty) begin

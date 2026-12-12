@@ -1,38 +1,59 @@
-set_io SD 10
-set_io music_pwm 20
+            ################### FRONT OF CAR ###################
+
+# IR
+set_io ir_in 20
+
+# servo
+set_io servo_out 10
+
+# ultrasonic
+set_io trig 12
+set_io echo 21
+
+# screen
+set_io cs 23
+set_io dc 25
+set_io rst 26
+set_io sda 27
+set_io scl 32
+
+# debug
+# set_io empty_out
 
 
-set_io -pullup yes nes_data 19
-set_io nes_latch 13
-set_io nes_clk 21
+            ################### BACK OF CAR ###################
 
-set_io back_r_in1 46
+# speaker
+set_io SD 13
+set_io music_pwm 19
 
-set_io back_r_in2 47
-set_io back_r_en 2
-
-
-set_io back_l_in1 42
-
-set_io back_l_in2 38
-set_io back_l_en 28
+# NES controller
+set_io -pullup yes nes_data 18
+set_io nes_latch 11
+set_io nes_clk 9
 
 
-set_io front_r_in1 48
+## back motors ##
 
-set_io front_r_in2 3
-set_io front_r_en 45
+# right
+set_io back_r_in1 3
+set_io back_r_in2 48
+set_io back_r_en 45
+
+# left
+set_io back_l_in1 14
+set_io back_l_in2 43
+set_io back_l_en 36
 
 
-set_io front_l_in1 36
-set_io front_l_in2 43
-set_io front_l_en 34
+## front motors ##
 
-set_io ir_in 10
+# right
+set_io front_r_in1 47
+set_io front_r_in2 6
+set_io front_r_en 2
 
-set_io servo_out 23
-
-set_io trig 27
-set_io echo 32
-
-set_io empty_out 37
+# left
+set_io front_l_in1 42
+set_io front_l_in2 38
+set_io front_l_en 28
