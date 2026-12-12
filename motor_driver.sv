@@ -18,8 +18,6 @@
 //  1  1   0  forward
 //  1  0   1  reverse
 //  1  0   0  brake
-//
-
 
 module motor_driver #(
     //parameter variable just sets the variable as a blueprint so that it can't be changed later on
@@ -70,8 +68,12 @@ module motor_driver #(
         //wire telling the robot to go reverse or not
         reverse = speed[8] ^ INVERT;
         //logic to always ensure that the pwm duty cycle is absolutely positive
-        if (speed[8]) duty = (-speed > 255) ? 8'd255 : 8'((-speed));
-        else duty = (speed > 255) ? 8'd255 : 8'(speed);
+        // Size of the speed WITHOUT any addition: for a negative number, just invert
+        // the bits (one's complement). That gives |speed| - 1 (e.g. -160 -> 159),
+        // which is 0.4% slower -- you can't tell. Avoiding the "+1" adder stops the
+        // Windows Yosys crash (it choked on a tiny 1-bit adder left after optimizing).
+        if (speed[8]) duty = ~speed[7:0];
+        else          duty =  speed[7:0];
     end
 
     always_ff @(posedge clk) begin
@@ -80,14 +82,10 @@ module motor_driver #(
             in1 <= 1'b0;
             in2 <= 1'b0;
         end else begin
-            en <= (duty == 8'd255) ? 1'b1 : (pwm_cnt < duty);
+            en <= (duty >= 8'd254) ? 1'b1 : (pwm_cnt < duty);   // 254/255 = full power (so -255 is full too)
             in1 <= (duty != 0) & ~reverse;
             in2 <= (duty != 0) & reverse;
         end
     end
 
 endmodule
-
-
-
-

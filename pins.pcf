@@ -2,11 +2,33 @@ set_io SD 10
 set_io music_pwm 20
 
 
-set_io l_en 28
-set_io l_in1 38
-set_io l_in2 42
+set_io -pullup yes nes_data 19
+set_io nes_latch 13
+set_io nes_clk 21
 
-set_io ir_in 46
+set_io back_r_in1 46
+
+set_io back_r_in2 47
+set_io back_r_en 2
+
+
+set_io back_l_in1 42
+
+set_io back_l_in2 38
+set_io back_l_en 28
+
+
+set_io front_r_in1 48
+
+set_io front_r_in2 3
+set_io front_r_en 45
+
+
+set_io front_l_in1 36
+set_io front_l_in2 43
+set_io front_l_en 34
+
+set_io ir_in 10
 
 set_io servo_out 23
 
