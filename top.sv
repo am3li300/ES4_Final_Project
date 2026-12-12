@@ -1,6 +1,9 @@
 `default_nettype none
 
 module top (
+    // test
+    output logic empty_out,
+
     // servo
     output logic servo_out,
 
@@ -31,26 +34,6 @@ module top (
 
 );
 
-    //Norman internal signals
-    logic [7:0] buttons;
-    logic signed [8:0] left_speed, right_speed;
-    logic [2:0] move_state;
-
-    logic clk;
-
-                         /* SCREEN INTERNAL SIGNALS */
-
-    // SPI signals
-    logic spi_start;
-    logic spi_busy;
-    logic spi_done;
-    logic [7:0] spi_data;
-
-    // ROM signals
-    logic [9:0] rom_addr;
-    logic [7:0] rom_data;
-    logic rom_empty;
-
     // startup reset
     logic reset;
     logic [3:0] reset_pipe = 4'b1111;
@@ -61,6 +44,13 @@ module top (
 
     assign reset = reset_pipe[3];
 
+    //Norman internal signals
+    logic [7:0] buttons;
+    logic signed [8:0] left_speed, right_speed;
+    logic [2:0] move_state;
+
+    logic clk;
+
     // ultrasonic
     logic wave;
 
@@ -68,7 +58,6 @@ module top (
     logic clear;
     logic empty;
     assign empty_out = empty;
-    assign clear_out = clear;
 
     // 48MHz clock
     SB_HFOSC #(
@@ -100,7 +89,7 @@ module top (
 
     MUSIC music (
         .clk(clk), 
-        .enable(1'b1), 
+        .enable(!empty), 
         .SD(SD), 
         .music_pwm(music_pwm));
 
@@ -122,6 +111,56 @@ module top (
         else if (disp_state == 2'b00)
             empty <= clear;
     end
+
+                             /* SCREEN INTERNAL SIGNALS */
+
+    // SPI signals
+    logic spi_start;
+    logic spi_busy;
+    logic spi_done;
+    logic [7:0] spi_data;
+
+    // ROM signals
+    logic [9:0] rom_addr;
+    logic [7:0] rom_data;
+    logic rom_empty;
+
+    //SPI module
+    spi spi_inst (
+        .clk(clk),
+        .reset(reset),
+        .start(spi_start),
+        .data(spi_data),
+        .scl(scl),
+        .sda(sda),
+        .cs(cs),
+        .busy(spi_busy),
+        .done(spi_done)
+    );
+
+    //face ROM
+    face_rom rom_inst (
+        .clk(clk),
+        .empty(rom_empty),
+        .addr(rom_addr),
+        .data(rom_data)
+    );
+
+    //OLED controller
+    OLED_Controller oled_inst (
+        .clk(clk),
+        .reset(reset),
+        .empty(empty),
+        .spi_busy(spi_busy),
+        .spi_done(spi_done),
+        .spi_start(spi_start),
+        .spi_data(spi_data),
+        .dc(dc),
+        .rst(rst),
+        .rom_data(rom_data),
+        .rom_addr(rom_addr),
+        .rom_empty(rom_empty)
+    );
 
     //Norman inserting modules
 
@@ -160,44 +199,6 @@ module top (
     //     .en    (r_en),
     //     .in1   (r_in1),
     //     .in2   (r_in2)
-    // );
-    
-
-    // //SPI module
-    // spi spi_inst (
-    //     .clk(clk),
-    //     .reset(reset),
-    //     .start(spi_start),
-    //     .data(spi_data),
-    //     .scl(scl),
-    //     .sda(sda),
-    //     .cs(cs),
-    //     .busy(spi_busy),
-    //     .done(spi_done)
-    // );
-
-    // //face ROM
-    // face_rom rom_inst (
-    //     .clk(clk),
-    //     .empty(rom_empty),
-    //     .addr(rom_addr),
-    //     .data(rom_data)
-    // );
-
-    // //OLED controller
-    // OLED_Controller oled_inst (
-    //     .clk(clk),
-    //     .reset(reset),
-    //     .empty(empty),
-    //     .spi_busy(spi_busy),
-    //     .spi_done(spi_done),
-    //     .spi_start(spi_start),
-    //     .spi_data(spi_data),
-    //     .dc(dc),
-    //     .rst(rst),
-    //     .rom_data(rom_data),
-    //     .rom_addr(rom_addr),
-    //     .rom_empty(rom_empty)
     // );
 
 endmodule

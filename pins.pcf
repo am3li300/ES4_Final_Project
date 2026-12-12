@@ -12,3 +12,5 @@ set_io servo_out 23
 
 set_io trig 27
 set_io echo 32
+
+set_io empty_out 37
