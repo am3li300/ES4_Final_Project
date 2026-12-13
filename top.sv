@@ -192,13 +192,40 @@ module top (
 
     logic signed [8:0] left_speed, right_speed;
 
-    NES_input nes (
-        .clk     (clk),
-        .data    (nes_data),
-        .latch   (nes_latch),
-        .clk_NES (nes_clk),
-        .buttons (buttons)
+    MOVE_FSM move (
+        .clk         (clk),
+        .buttons     (buttons),
+        .move_enable (move_en),
+        .left_speed  (left_speed),
+        .right_speed (right_speed),
+        .state       (move_state)
     );
+
+    /*
+    Both left wheels get left_speed, both right wheels get right_speed.
+    If one wheel spins the wrong way, flip that motor's INVERT.
+    wiring in1 to M1, in2 to M2
+    */
+    motor_driver #(.INVERT(1'b0)) back_left_motor (
+        .clk(clk), .rst(reset), .speed(left_speed),
+        .en(back_l_en), .in1(back_l_in1), .in2(back_l_in2)
+    );
+
+    motor_driver #(.INVERT(1'b1)) back_right_motor (
+        .clk(clk), .rst(reset), .speed(right_speed),
+        .en(back_r_en), .in1(back_r_in1), .in2(back_r_in2)
+    );
+
+    motor_driver #(.INVERT(1'b1)) front_right_motor (
+        .clk(clk), .rst(reset), .speed(right_speed),
+        .en(front_r_en), .in1(front_r_in1), .in2(front_r_in2)
+    );
+
+    motor_driver #(.INVERT(1'b0)) front_left_motor (
+        .clk(clk), .rst(reset), .speed(left_speed),
+        .en(front_l_en), .in1(front_l_in1), .in2(front_l_in2)
+    );
+
 
     /********************  NES signal LED  *********************
      * The UPduino's RGB LED shows what NES_input is receiving:
@@ -245,40 +272,6 @@ module top (
         .RGB0     (led_green),
         .RGB1     (led_blue),
         .RGB2     (led_red)
-    );
-
-    MOVE_FSM move (
-        .clk         (clk),
-        .buttons     (buttons),
-        .move_enable (move_en),
-        .left_speed  (left_speed),
-        .right_speed (right_speed),
-        .state       (move_state)
-    );
-
-    /*
-    Both left wheels get left_speed, both right wheels get right_speed.
-    If one wheel spins the wrong way, flip that motor's INVERT.
-    wiring in1 to M1, in2 to M2
-    */
-    motor_driver #(.INVERT(1'b0)) back_left_motor (
-        .clk(clk), .rst(reset), .speed(left_speed),
-        .en(back_l_en), .in1(back_l_in1), .in2(back_l_in2)
-    );
-
-    motor_driver #(.INVERT(1'b1)) back_right_motor (
-        .clk(clk), .rst(reset), .speed(right_speed),
-        .en(back_r_en), .in1(back_r_in1), .in2(back_r_in2)
-    );
-
-    motor_driver #(.INVERT(1'b1)) front_right_motor (
-        .clk(clk), .rst(reset), .speed(right_speed),
-        .en(front_r_en), .in1(front_r_in1), .in2(front_r_in2)
-    );
-
-    motor_driver #(.INVERT(1'b0)) front_left_motor (
-        .clk(clk), .rst(reset), .speed(left_speed),
-        .en(front_l_en), .in1(front_l_in1), .in2(front_l_in2)
     );
 
 endmodule
