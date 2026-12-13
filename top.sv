@@ -68,6 +68,7 @@ module top (
     /*****************  DISPENSE/MUSIC/MAIN LGOGIC  *****************/
 
     logic move_enable, disp_enable;
+    logic [2:0] move_state;
     logic [1:0] disp_state;
     logic clear;
     logic empty;
@@ -76,7 +77,7 @@ module top (
     MAIN_FSM main (
         .clk(clk),
         .wave(wave),
-        .move_state(3'b000),
+        .move_state(move_state),
         .disp_state(disp_state),
         .empty(empty),
         .move_enable(move_enable),
@@ -167,7 +168,6 @@ module top (
 
     logic [7:0] buttons;
     logic signed [8:0] left_speed, right_speed;
-    logic [2:0] move_state;
 
     NES_input nes (
         .clk     (clk),
