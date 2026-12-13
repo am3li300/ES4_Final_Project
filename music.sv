@@ -51,7 +51,6 @@ module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
     logic pause = '0;
     logic pause_held = '0;
     logic play;
-    logic [1:0] enable_s;
 
     always_ff @(posedge clk) begin
         if (note_clk_rise) begin
@@ -80,11 +79,9 @@ module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
             end
         end
 
-        enable_s <= {enable_s[0], enable};
         if ((addr == '0) || en_changed) begin
             play <= enable && !empty;
         end
-
     end
 
 endmodule
