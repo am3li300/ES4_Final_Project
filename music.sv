@@ -45,10 +45,10 @@ module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
 
     /* play music */
 
-    logic        held = '0;
-    logic        pause = '0;
-    logic        pause_held = '0;
-    logic        play;
+    logic held = '0;
+    logic pause = '0;
+    logic pause_held = '0;
+    logic play;
 
     always_ff @(posedge clk) begin
         if (note_clk_rise) begin

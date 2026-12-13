@@ -1,13 +1,12 @@
 `default_nettype none
 
-module MAIN_FSM 
-#(
-    parameter logic [2:0] IDLE = 3'b000, 
-    parameter logic [1:0] WAIT_RELEASE = 2'b11
+module MAIN_FSM #(
+    parameter logic [2:0] IDLE = 3'b000; 
+    parameter logic [1:0] WAIT_RELEASE = 2'b11;
 ) (
     input logic clk,
     input logic wave,
-    input logic [2:0] move_state, // MAKE SURE THESE ARE THE RIGHT SIZE
+    input logic [2:0] move_state,
     input logic [1:0] disp_state,
     input logic empty,
     output logic move_enable,
@@ -21,6 +20,7 @@ module MAIN_FSM
 
     state_t curr_state = MOVE;
     state_t next_state;
+
 
     always_comb begin
         next_state = curr_state;
@@ -48,6 +48,7 @@ module MAIN_FSM
                 disp_enable = 1'b1;
                 move_enable = 1'b0;
             end
+            default : ;
         endcase
     end
 

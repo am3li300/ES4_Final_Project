@@ -8,15 +8,17 @@ module PWM20 #(parameter int N = 20)
     output logic pwm
 );
     
-    logic [N-1:0] pwm_counter;
+    logic [N-1:0] pwm_counter = '0;
+    logic wrap = '0;
 
     always_ff @(posedge clk) begin
-        if (pwm_counter == period)
+        if (wrap)
             pwm_counter <= 0;
         else
             pwm_counter <= pwm_counter + 1;
         
         pwm <= duty > pwm_counter;
+        wrap <= pwm_counter == period;
     end
 
 endmodule

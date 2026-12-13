@@ -1,11 +1,6 @@
 `default_nettype none
 
-module DISPENSE_FSM #(
-    parameter logic [19:0] servo_period = 20'd959999,
-    parameter logic [19:0] DEG_150 = 20'd24000,
-    parameter logic [19:0] DEG_0 = 20'd104000,
-    parameter logic [24:0] MS_600 = 25'd28799999
-) (
+module DISPENSE_FSM (
     input logic  clk,
     input logic  enable,
     output logic servo_pwm,
@@ -31,8 +26,9 @@ module DISPENSE_FSM #(
     end
 
 
-    /* servo variable and module */
+    /* servo variables and module */
 
+    localparam logic [19:0] servo_period = 20'd959999,
     logic [19:0] servo_duty;
 
     PWM20 pwm (.clk(clk), .period(servo_period), .duty(servo_duty), 
@@ -63,9 +59,13 @@ module DISPENSE_FSM #(
 
     /* FSM */
 
+    localparam logic [19:0] ANGLE_150DEG = 20'd24000,
+    localparam logic [19:0] ANGLE_0DEG = 20'd104000,
+    localparam logic [24:0] CYCLES_600MS = 25'd28799999
+
     always_comb begin
         next_state = curr_state;
-        servo_duty = DEG_0;
+        servo_duty = ANGLE_0DEG;
 
         case (curr_state)
             IDLE : begin
@@ -74,35 +74,33 @@ module DISPENSE_FSM #(
                 else        
                     next_state = IDLE;
 
-                servo_duty   = DEG_0;
+                servo_duty = ANGLE_0DEG;
             end
             PUSH : begin
-                if (push_timer == MS_600) 
+                if (push_timer == CYCLES_600MS) 
                     next_state = SETTLE;
                 else
                     next_state = PUSH;
 
-                servo_duty   = DEG_150;
+                servo_duty = ANGLE_150DEG;
             end
             SETTLE : begin
-                if (settle_timer == MS_600) 
+                if (settle_timer == CYCLES_600MS) 
                     next_state = WAIT_RELEASE;
                 else
                     next_state = SETTLE;
 
-                servo_duty   = DEG_0;
+                servo_duty = ANGLE_0DEG;
             end
             WAIT_RELEASE : begin
-                // restore this later
-                // if (!enable) 
-                //     next_state = IDLE;
-                // else
-                //     next_state = WAIT_RELEASE;
+                if (!enable) 
+                    next_state = IDLE;
+                else
+                    next_state = WAIT_RELEASE;
 
-                next_state = IDLE;
-
-                servo_duty   = DEG_0;
+                servo_duty = ANGLE_0DEG;
             end
+            default : ;
         endcase
     end
 
