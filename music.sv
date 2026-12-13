@@ -3,6 +3,8 @@
 module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
     input logic  clk,
     input logic  enable,
+    input logic  en_changed,
+    input logic  empty,
     output logic SD,
     output logic music_pwm
 );
@@ -49,6 +51,7 @@ module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
     logic pause = '0;
     logic pause_held = '0;
     logic play;
+    logic [1:0] enable_s;
 
     always_ff @(posedge clk) begin
         if (note_clk_rise) begin
@@ -73,12 +76,13 @@ module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
                 SD <= 1'b0;
                 pause <= 1'b0;
             end else begin
-                SD <= play & 1'b1;
+                SD <= play;
             end
         end
 
-        if (addr == '0) begin
-            play <= enable;
+        enable_s <= {enable_s[0], enable};
+        if ((addr == '0) || en_changed) begin
+            play <= enable && !empty;
         end
 
     end

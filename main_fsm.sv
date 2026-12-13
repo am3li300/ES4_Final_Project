@@ -1,8 +1,8 @@
 `default_nettype none
 
 module MAIN_FSM #(
-    parameter logic [2:0] IDLE = 3'b000; 
-    parameter logic [1:0] WAIT_RELEASE = 2'b11;
+    parameter logic [2:0] IDLE = 3'b000,
+    parameter logic [1:0] WAIT_RELEASE = 2'b11
 ) (
     input logic clk,
     input logic wave,

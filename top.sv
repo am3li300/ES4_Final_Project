@@ -73,7 +73,8 @@ module top (
     logic [7:0] buttons;
     logic [2:0] move_state;
     logic [1:0] disp_state;
-    logic move_en, disp_en;
+    logic move_en, disp_en, music_en;
+    logic music_toggled;
     logic clear, empty;
     logic wave;
 
@@ -101,11 +102,20 @@ module top (
         .buttons (buttons)
     );
 
+    TOGGLE music_toggle (
+        .clk     (clk),
+        .button  (buttons[7]), // A button
+        .out     (music_en),
+        .toggled (music_toggled)
+    );
+
     MUSIC music (
-        .clk       (clk), 
-        .enable    (!empty), 
-        .SD        (SD), 
-        .music_pwm (music_pwm));
+        .clk        (clk), 
+        .enable     (music_en),
+        .en_changed (music_toggled),
+        .empty      (empty),
+        .SD         (SD), 
+        .music_pwm  (music_pwm));
 
     IR_sensor ir (
         .clk    (clk), 

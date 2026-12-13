@@ -28,7 +28,7 @@ module DISPENSE_FSM (
 
     /* servo variables and module */
 
-    localparam logic [19:0] servo_period = 20'd959999,
+    localparam logic [19:0] servo_period = 20'd959999;
     logic [19:0] servo_duty;
 
     PWM20 pwm (.clk(clk), .period(servo_period), .duty(servo_duty), 
@@ -59,9 +59,9 @@ module DISPENSE_FSM (
 
     /* FSM */
 
-    localparam logic [19:0] ANGLE_150DEG = 20'd24000,
-    localparam logic [19:0] ANGLE_0DEG = 20'd104000,
-    localparam logic [24:0] CYCLES_600MS = 25'd28799999
+    localparam logic [19:0] ANGLE_150DEG = 20'd24000;
+    localparam logic [19:0] ANGLE_0DEG = 20'd104000;
+    localparam logic [24:0] CYCLES_600MS = 25'd28799999;
 
     always_comb begin
         next_state = curr_state;

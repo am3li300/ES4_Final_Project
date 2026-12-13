@@ -3,7 +3,7 @@
 module ULTRASONIC #(
     localparam logic [21:0] CYCLES_60MS = 22'd2879999,
     localparam logic [21:0] CYCLES_10US = 22'd480,
-    parameter logic  [21:0] THRESHOLD = 22'd27989
+    parameter logic  [14:0] THRESHOLD   = 15'd27989
 ) (
     input logic clk,
     input logic echo,
