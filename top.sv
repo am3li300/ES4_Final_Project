@@ -108,9 +108,7 @@ module top (
     );
 
     always_ff @(posedge clk) begin
-        if (disp_state == 2'b11)
-            empty <= clear;
-        else if (disp_state == 2'b00)
+        if ((disp_state == 2'b11) || (disp_state == 2'b00) || reset)
             empty <= clear;
     end
 
@@ -190,14 +188,10 @@ module top (
 
     // Both left wheels get left_speed, both right wheels get right_speed.
     // If one wheel spins the wrong way, flip that motor's INVERT.
+    // wiring in1 to M1, in2 to M2
     motor_driver #(.INVERT(1'b0)) back_left_motor (
         .clk(clk), .rst(reset), .speed(left_speed),
         .en(back_l_en), .in1(back_l_in1), .in2(back_l_in2)
-    );
-
-    motor_driver #(.INVERT(1'b0)) front_left_motor (
-        .clk(clk), .rst(reset), .speed(left_speed),
-        .en(front_l_en), .in1(front_l_in1), .in2(front_l_in2)
     );
 
     motor_driver #(.INVERT(1'b1)) back_right_motor (
@@ -208,6 +202,11 @@ module top (
     motor_driver #(.INVERT(1'b1)) front_right_motor (
         .clk(clk), .rst(reset), .speed(right_speed),
         .en(front_r_en), .in1(front_r_in1), .in2(front_r_in2)
+    );
+
+    motor_driver #(.INVERT(1'b0)) front_left_motor (
+        .clk(clk), .rst(reset), .speed(left_speed),
+        .en(front_l_en), .in1(front_l_in1), .in2(front_l_in2)
     );
 
 endmodule

@@ -17,15 +17,12 @@ set_io rst 26
 set_io sda 27
 set_io scl 32
 
-# debug
-# set_io empty_out
-
 
             ################### BACK OF CAR ###################
 
 # speaker
-set_io SD 13
-set_io music_pwm 19
+set_io SD 31
+set_io music_pwm 37
 
 # NES controller
 set_io -pullup yes nes_data 18
@@ -36,24 +33,24 @@ set_io nes_clk 9
 ## back motors ##
 
 # right
-set_io back_r_in1 3
-set_io back_r_in2 48
-set_io back_r_en 45
+set_io back_r_in1 46 
+set_io back_r_in2 47
+set_io back_r_en 2
 
 # left
-set_io back_l_in1 14
-set_io back_l_in2 43
-set_io back_l_en 36
+set_io back_l_in1 38
+set_io back_l_in2 28
+set_io back_l_en 42
 
 
 ## front motors ##
 
 # right
-set_io front_r_in1 47
-set_io front_r_in2 6
-set_io front_r_en 2
+set_io front_r_in1 48
+set_io front_r_in2 3
+set_io front_r_en 45
 
 # left
-set_io front_l_in1 42
-set_io front_l_in2 38
-set_io front_l_en 28
+set_io front_l_in1 43
+set_io front_l_in2 36
+set_io front_l_en 34
