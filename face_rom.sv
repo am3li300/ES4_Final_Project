@@ -28,6 +28,6 @@ module face_rom (
     end
 
     //select expression
-    assign data = empty_reg ? sad_data : happy_data;
+    assign data = empty_reg ? happy_data : sad_data;
 
 endmodule
