@@ -43,12 +43,12 @@ module top (
     // front right motor
     output logic front_r_en,
     output logic front_r_in1,
-    output logic front_r_in2,
+    output logic front_r_in2
 
-    // on-board RGB LED (NES controller status)
-    output logic led_red,
-    output logic led_green,
-    output logic led_blue
+    // // on-board RGB LED (NES controller status)
+    // output logic led_red,
+    // output logic led_green,
+    // output logic led_blue
 );
 
     logic clk;
@@ -105,8 +105,8 @@ module top (
     TOGGLE music_toggle (
         .clk     (clk),
         .button  (buttons[7]), // A button
-        .out     (music_en),
-        .toggled (music_toggled)
+        .toggle_value     (music_en),
+        .toggled_this_edge (music_toggled)
     );
 
     MUSIC music (
@@ -242,36 +242,36 @@ module top (
      *   WHITE              A, B, Select or Start
      *   (LED completely off = design not loaded)
      ************************************************************/
-    logic [24:0] blink_cnt = '0;
-    always_ff @(posedge clk) blink_cnt <= blink_cnt + 1'b1;
+    // logic [24:0] blink_cnt = '0;
+    // always_ff @(posedge clk) blink_cnt <= blink_cnt + 1'b1;
 
-    logic led_r, led_g, led_b;
-    always_comb begin
-        led_r = 1'b0; led_g = 1'b0; led_b = 1'b0;
-        if (buttons == 8'h00)       begin led_r = 1'b1;                          end
-        else if (buttons == 8'hFF)  begin led_b = blink_cnt[24];                 end
-        else if (!buttons[3])       begin led_g = 1'b1;                          end
-        else if (!buttons[2])       begin led_r = 1'b1; led_g = 1'b1;            end
-        else if (!buttons[1])       begin led_g = 1'b1; led_b = 1'b1;            end
-        else if (!buttons[0])       begin led_r = 1'b1; led_b = 1'b1;            end
-        else                        begin led_r = 1'b1; led_g = 1'b1; led_b = 1'b1; end
-    end
+    // logic led_r, led_g, led_b;
+    // always_comb begin
+    //     led_r = 1'b0; led_g = 1'b0; led_b = 1'b0;
+    //     if (buttons == 8'h00)       begin led_r = 1'b1;                          end
+    //     else if (buttons == 8'hFF)  begin led_b = blink_cnt[24];                 end
+    //     else if (!buttons[3])       begin led_g = 1'b1;                          end
+    //     else if (!buttons[2])       begin led_r = 1'b1; led_g = 1'b1;            end
+    //     else if (!buttons[1])       begin led_g = 1'b1; led_b = 1'b1;            end
+    //     else if (!buttons[0])       begin led_r = 1'b1; led_b = 1'b1;            end
+    //     else                        begin led_r = 1'b1; led_g = 1'b1; led_b = 1'b1; end
+    // end
 
-    // UPduino LED driver: RGB0 = green, RGB1 = blue, RGB2 = red
-    SB_RGBA_DRV #(
-        .CURRENT_MODE("0b1"),          // half current (LED is bright)
-        .RGB0_CURRENT("0b000001"),
-        .RGB1_CURRENT("0b000001"),
-        .RGB2_CURRENT("0b000001")
-    ) rgb (
-        .CURREN   (1'b1),
-        .RGBLEDEN (1'b1),
-        .RGB0PWM  (led_g),
-        .RGB1PWM  (led_b),
-        .RGB2PWM  (led_r),
-        .RGB0     (led_green),
-        .RGB1     (led_blue),
-        .RGB2     (led_red)
-    );
+    // // UPduino LED driver: RGB0 = green, RGB1 = blue, RGB2 = red
+    // SB_RGBA_DRV #(
+    //     .CURRENT_MODE("0b1"),          // half current (LED is bright)
+    //     .RGB0_CURRENT("0b000001"),
+    //     .RGB1_CURRENT("0b000001"),
+    //     .RGB2_CURRENT("0b000001")
+    // ) rgb (
+    //     .CURREN   (1'b1),
+    //     .RGBLEDEN (1'b1),
+    //     .RGB0PWM  (led_g),
+    //     .RGB1PWM  (led_b),
+    //     .RGB2PWM  (led_r),
+    //     .RGB0     (led_green),
+    //     .RGB1     (led_blue),
+    //     .RGB2     (led_red)
+    // );
 
 endmodule

@@ -55,7 +55,7 @@ module ULTRASONIC #(
                 echo_counter <= echo_counter + 1;
         end
         else if (echo_counter != 0) begin
-            hand <= (echo_counter <= THRESHOLD); 
+            hand <= (echo_counter < THRESHOLD); 
             echo_counter <= 0;
             echo_received <= 1;
         end
