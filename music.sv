@@ -3,7 +3,6 @@
 module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
     input logic  clk,
     input logic  enable,
-    input logic  en_changed,
     input logic  empty,
     output logic SD,
     output logic music_pwm
@@ -75,19 +74,15 @@ module MUSIC #(parameter logic [5:0] terminal_addr = 6'b110001) (
                 SD <= 1'b0;
                 pause <= 1'b0;
             end else begin
-                SD <= play;
+                SD <= play & enable; // thanks connor
             end
         end
 
-        if ((addr == '0) | en_changed) begin
-            play <= enable && !empty;
+        // thank you so much
+        // connor bremner
+        if (addr == '0) begin
+            play <= !empty;
         end
     end
-
-    // always_ff @(posedge button) begin
-        
-    // end
-
-
 
 endmodule

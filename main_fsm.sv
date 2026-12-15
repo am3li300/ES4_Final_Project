@@ -29,7 +29,7 @@ module MAIN_FSM #(
 
         case (curr_state)
             MOVE : begin
-                if (wave & (move_state == IDLE) & !empty) begin
+                if (wave & !empty) begin
                     next_state = DISPENSE;
                 end
                 else begin

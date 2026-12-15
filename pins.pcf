@@ -17,7 +17,6 @@ set_io rst 26
 set_io sda 27
 set_io scl 32
 
-
             ################### BACK OF CAR ###################
 
 # speaker

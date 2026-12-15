@@ -46,7 +46,7 @@ module top (
     output logic front_r_in2
 
     // // on-board RGB LED (NES controller status)
-    // output logic led_red,
+    //output logic led_red,
     // output logic led_green,
     // output logic led_blue
 );
@@ -74,9 +74,9 @@ module top (
     logic [2:0] move_state;
     logic [1:0] disp_state;
     logic move_en, disp_en, music_en;
-    logic music_toggled;
     logic clear, empty;
     logic wave;
+
 
     MAIN_FSM main (
         .clk         (clk),
@@ -103,16 +103,13 @@ module top (
     );
 
     TOGGLE music_toggle (
-        .clk     (clk),
-        .button  (buttons[7]), // A button
-        .toggle_value     (music_en),
-        .toggled_this_edge (music_toggled)
+        .button       (buttons[7]), // A button
+        .toggle_value (music_en)
     );
 
     MUSIC music (
         .clk        (clk), 
         .enable     (music_en),
-        .en_changed (music_toggled),
         .empty      (empty),
         .SD         (SD), 
         .music_pwm  (music_pwm));
