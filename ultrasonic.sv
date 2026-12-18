@@ -27,7 +27,7 @@ module ULTRASONIC #(
     /* counter for 60 ms period */
 
     always_ff @(posedge clk) begin
-        if (counter >= CYCLES_60MS)
+        if (counter == CYCLES_60MS)
             counter <= '0;
         else
             counter <= counter + 1;
@@ -61,7 +61,7 @@ module ULTRASONIC #(
         end
 
         //timeout
-        if (counter >= CYCLES_60MS) begin
+        if (counter == CYCLES_60MS) begin
             if (!echo_received &&
                 !(!echo_sync && (echo_counter != 0))) begin
                 hand <= '0;

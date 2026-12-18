@@ -78,7 +78,7 @@ module DISPENSE_FSM (
                 servo_duty = ANGLE_0DEG;
             end
             PUSH : begin
-                if (push_timer >= CYCLES_600MS) 
+                if (push_timer == CYCLES_600MS) 
                     next_state = SETTLE;
                 else
                     next_state = PUSH;
@@ -86,7 +86,7 @@ module DISPENSE_FSM (
                 servo_duty = ANGLE_150DEG;
             end
             SETTLE : begin
-                if (settle_timer >= CYCLES_1S) 
+                if (settle_timer == CYCLES_1S) 
                     next_state = WAIT_RELEASE;
                 else
                     next_state = SETTLE;

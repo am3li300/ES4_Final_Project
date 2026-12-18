@@ -59,12 +59,12 @@ module MUSIC #(
         // loop through music, control when and how long each note plays
         if (note_clk_rise) begin
             if (!quarter_note || note_held) begin
-                music_addr <= (music_addr >= terminal_music_addr) ? 
+                music_addr <= (music_addr == terminal_music_addr) ? 
                               '0 : music_addr + 1;
                 note_held  <= 1'b0;
                 pause      <= 1'b1;
 
-                if (music_addr >= terminal_music_addr) begin
+                if (music_addr == terminal_music_addr) begin
                     pause_held <= 1'b1;
                 end
             end else begin
