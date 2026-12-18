@@ -1,9 +1,9 @@
 `default_nettype none
 
 module DISPENSE_FSM (
-    input logic  clk,
-    input logic  enable,
-    output logic servo_pwm,
+    input logic        clk,
+    input logic        enable,
+    output logic       servo_pwm,
     output logic [1:0] state
 );
 
@@ -28,7 +28,7 @@ module DISPENSE_FSM (
 
     /* servo variables and module */
 
-    localparam logic [19:0] servo_period = 20'd959999;
+    localparam logic [19:0] servo_period = 20'd959999; // 50 Hz
     logic [19:0] servo_duty;
 
     PWM20 pwm (.clk(clk), .period(servo_period), .duty(servo_duty), 
@@ -38,7 +38,7 @@ module DISPENSE_FSM (
     /* timers */
 
     logic [24:0] push_timer   = '0;
-    logic [25:0] settle_timer = '0; // tune this later
+    logic [25:0] settle_timer = '0;
 
     always_ff @(posedge clk) begin
         if (curr_state == PUSH) begin
@@ -60,9 +60,9 @@ module DISPENSE_FSM (
     /* FSM */
 
     localparam logic [19:0] ANGLE_150DEG = 20'd24000;
-    localparam logic [19:0] ANGLE_0DEG = 20'd104000;
+    localparam logic [19:0] ANGLE_0DEG   = 20'd104000;
     localparam logic [24:0] CYCLES_600MS = 25'd28799999;
-    localparam logic [25:0] CYCLES_1S = 26'hFFF_FFFF; // ish
+    localparam logic [25:0] CYCLES_1S    = 26'h3FF_FFFF; // approx 1 s
 
     always_comb begin
         next_state = curr_state;
@@ -78,7 +78,7 @@ module DISPENSE_FSM (
                 servo_duty = ANGLE_0DEG;
             end
             PUSH : begin
-                if (push_timer == CYCLES_600MS) 
+                if (push_timer >= CYCLES_600MS) 
                     next_state = SETTLE;
                 else
                     next_state = PUSH;
@@ -86,7 +86,7 @@ module DISPENSE_FSM (
                 servo_duty = ANGLE_150DEG;
             end
             SETTLE : begin
-                if (settle_timer == CYCLES_1S) 
+                if (settle_timer >= CYCLES_1S) 
                     next_state = WAIT_RELEASE;
                 else
                     next_state = SETTLE;

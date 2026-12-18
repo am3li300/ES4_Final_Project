@@ -1,7 +1,6 @@
 `default_nettype none
 
 module top (
-
     // IR sensor
     input logic ir_in,
 
@@ -21,7 +20,7 @@ module top (
 
     // speaker
     output logic SD,
-    output logic music_pwm,
+    output logic music_pwm, // A+ pin on audio amp
 
     // NES controller
     input  logic nes_data,
@@ -53,20 +52,21 @@ module top (
 
     logic clk;
 
-    // startup reset
-    logic reset;
-    logic [3:0] reset_pipe = 4'b1111;
-    always_ff @(posedge clk) reset_pipe <= {reset_pipe[2:0], 1'b0};
-    assign reset = reset_pipe[3];
-
     // 48MHz clock
     SB_HFOSC #(
         .CLKHF_DIV("0b00")
     ) osc (
         .CLKHFPU(1'b1), // Power up
         .CLKHFEN(1'b1), // Enable
-        .CLKHF(clk) // Clock output
+        .CLKHF(clk)     // Clock output
     );
+
+    // startup reset
+    logic reset;
+    logic [3:0] reset_pipe = 4'b1111;
+    always_ff @(posedge clk) reset_pipe <= {reset_pipe[2:0], 1'b0};
+    assign reset = reset_pipe[3];
+
 
     /*****************  DISPENSE/MUSIC/MAIN LGOGIC  *****************/
 
@@ -108,16 +108,18 @@ module top (
     );
 
     MUSIC music (
-        .clk        (clk), 
-        .enable     (music_en),
-        .empty      (empty),
-        .SD         (SD), 
-        .music_pwm  (music_pwm));
+        .clk            (clk), 
+        .music_enable   (music_en),
+        .empty          (empty),
+        .speaker_enable (SD),
+        .music_pwm      (music_pwm)
+    );
 
     IR_sensor ir (
-        .clk    (clk), 
-        .sensor (ir_in), 
-        .clear  (clear));
+        .clk       (clk), 
+        .ir_sensor (ir_in), 
+        .clear     (clear)
+    );
 
     ULTRASONIC us (
         .clk  (clk),
@@ -126,7 +128,7 @@ module top (
         .wave (wave)
     );
 
-    localparam logic [1:0] IDLE = 2'b00;
+    localparam logic [1:0] IDLE         = 2'b00;
     localparam logic [1:0] WAIT_RELEASE = 2'b11;
 
     always_ff @(posedge clk) begin
@@ -201,26 +203,41 @@ module top (
     /*
     Both left wheels get left_speed, both right wheels get right_speed.
     If one wheel spins the wrong way, flip that motor's INVERT.
-    wiring in1 to M1, in2 to M2
     */
     motor_driver #(.INVERT(1'b0)) back_left_motor (
-        .clk(clk), .rst(reset), .speed(left_speed),
-        .en(back_l_en), .in1(back_l_in1), .in2(back_l_in2)
+        .clk   (clk), 
+        .rst   (reset), 
+        .speed (left_speed),
+        .en    (back_l_en), 
+        .in1   (back_l_in1), 
+        .in2   (back_l_in2)
     );
 
     motor_driver #(.INVERT(1'b1)) back_right_motor (
-        .clk(clk), .rst(reset), .speed(right_speed),
-        .en(back_r_en), .in1(back_r_in1), .in2(back_r_in2)
+        .clk   (clk), 
+        .rst   (reset), 
+        .speed (right_speed),
+        .en    (back_r_en), 
+        .in1   (back_r_in1), 
+        .in2   (back_r_in2)
     );
 
     motor_driver #(.INVERT(1'b1)) front_right_motor (
-        .clk(clk), .rst(reset), .speed(right_speed),
-        .en(front_r_en), .in1(front_r_in1), .in2(front_r_in2)
+        .clk   (clk), 
+        .rst   (reset), 
+        .speed (right_speed),
+        .en    (front_r_en), 
+        .in1   (front_r_in1), 
+        .in2   (front_r_in2)
     );
 
     motor_driver #(.INVERT(1'b0)) front_left_motor (
-        .clk(clk), .rst(reset), .speed(left_speed),
-        .en(front_l_en), .in1(front_l_in1), .in2(front_l_in2)
+        .clk   (clk), 
+        .rst   (reset), 
+        .speed (left_speed),
+        .en    (front_l_en), 
+        .in1   (front_l_in1), 
+        .in2   (front_l_in2)
     );
 
 

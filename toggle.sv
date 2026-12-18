@@ -1,5 +1,5 @@
 module TOGGLE (
-    input logic button, 
+    input logic  button, 
     output logic toggle_value = '0
 );
 

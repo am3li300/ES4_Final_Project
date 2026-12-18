@@ -24,6 +24,7 @@ module NOTES_MEM (
         data <= comb_data;
     end
 
+    // notes map to # clock cycles to get the frequency for that note
     always_comb begin
         case (addr)
             HIGH_F  : comb_data = 20'd68723;

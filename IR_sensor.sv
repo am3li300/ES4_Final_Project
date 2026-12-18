@@ -1,19 +1,19 @@
 `default_nettype none
 
 module IR_sensor (
-    input logic clk,
-    input logic sensor,
+    input logic  clk,
+    input logic  ir_sensor, // low when beam is broken
     output logic clear
 );
 
-    logic s_meta = 1'b1;
-    logic s_sync = 1'b1;
+    logic ir_meta = 1'b1;
+    logic ir_sync = 1'b1;
 
     always_ff @(posedge clk) begin
-        s_meta <= sensor;
-        s_sync <= s_meta;
+        ir_meta <= ir_sensor;
+        ir_sync <= ir_meta;
     end
 
-    assign clear = s_sync;
+    assign clear = ir_sync;
 
 endmodule

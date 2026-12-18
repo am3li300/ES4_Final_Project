@@ -42,17 +42,14 @@ module motor_driver #(
     output logic in2 
 );
 
-    /* PWM counter */
+    /* 256 step PWM counter */
 
-    // pwm counter needs to count to 255 in one period
-    // prescale is the # of clock cycles between each increment of pwm counter
-    // 48 000 000 / (4000 * 256) = 46.875
-    localparam int PRESCALE = (CLK_HZ / (PWM_HZ * 256)) < 1 ? 
-                                1 : 
-                                (CLK_HZ / (PWM_HZ * 256));
+    // # of clock cycles for each step
+    localparam int PRESCALE = (CLK_HZ / (PWM_HZ * 256)) 
+                              < 1 ? 1 : (CLK_HZ / (PWM_HZ * 256));
 
-    logic [$clog2(PRESCALE+1)-1:0] pre_cnt;
-    logic[7:0] pwm_cnt; // 8 bits for 256 steps
+    logic [$clog2(PRESCALE+1)-1:0] pre_cnt; // 6 bits
+    logic [7:0] pwm_cnt;
 
     always_ff @(posedge clk) begin
         if (rst) begin 
@@ -69,8 +66,8 @@ module motor_driver #(
 
     /* duty cycle and polarity */
 
-    logic reverse;
-    logic[7:0] duty;
+    logic       reverse;
+    logic [7:0] duty;
 
     always_comb begin
         reverse = speed[8] ^ INVERT;
@@ -86,11 +83,12 @@ module motor_driver #(
 
     always_ff @(posedge clk) begin
         if (rst) begin
-            en <= 1'b0;
+            en  <= 1'b0;
             in1 <= 1'b0;
             in2 <= 1'b0;
         end else begin
-            en <= (duty >= 8'd254) ? 1'b1 : (pwm_cnt < duty);   // 254/255 = full power (so -255 is full too)
+            // 254/255 is considered full power (so -255 is full too)
+            en  <= (duty >= 8'd254) ? 1'b1 : (pwm_cnt < duty);
             in1 <= (duty != 0) & ~reverse;
             in2 <= (duty != 0) & reverse;
         end

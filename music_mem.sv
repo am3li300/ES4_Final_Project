@@ -1,14 +1,14 @@
 `default_nettype none
 
 module MUSIC_MEM (
-    input logic         clk,
-    input logic  [5:0]  addr,
-    output logic [4:0]  data // { 1 bit note value, 4 bits note }
+    input logic        clk,
+    input logic  [5:0] addr,
+    output logic [4:0] data // { 1 bit note value, 4 bits note }
 );
 
     typedef enum logic { 
-        EIGHTH   = 1'b0,
-        QUARTER  = 1'b1 
+        EIGHTH  = 1'b0,
+        QUARTER = 1'b1 
     } note_value;
 
     typedef enum logic [3:0] { 
