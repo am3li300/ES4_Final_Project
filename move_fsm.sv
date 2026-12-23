@@ -7,8 +7,7 @@ module MOVE_FSM #(
     input logic              move_enable,
     input logic  [7:0]       buttons,
     output logic signed[8:0] left_speed,
-    output logic signed[8:0] right_speed,
-    output logic [2:0]       state
+    output logic signed[8:0] right_speed
 );
 
     /* state variables and logic */
@@ -23,8 +22,6 @@ module MOVE_FSM #(
 
     move_state curr_state = IDLE;
     move_state next_state;
-
-    assign state = curr_state;
 
     always_ff @(posedge clk) begin
         curr_state <= next_state;

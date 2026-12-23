@@ -7,7 +7,6 @@ module MAIN_FSM #(
     input logic       clk,
     input logic       wave,
     input logic       empty,
-    input logic [2:0] move_state,
     input logic [1:0] disp_state,
     output logic      move_enable,
     output logic      disp_enable
