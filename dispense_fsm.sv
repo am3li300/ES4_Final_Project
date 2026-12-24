@@ -59,14 +59,14 @@ module DISPENSE_FSM (
 
     /* FSM */
 
-    localparam logic [19:0] ANGLE_150DEG = 20'd24000;
-    localparam logic [19:0] ANGLE_0DEG   = 20'd104000;
+    localparam logic [19:0] ANGLE_0DEG   = 20'd24000;
+    localparam logic [19:0] ANGLE_150DEG = 20'd104000;
     localparam logic [24:0] CYCLES_600MS = 25'd28799999;
     localparam logic [25:0] CYCLES_1S    = 26'h3FF_FFFF; // approx 1 s
 
     always_comb begin
         next_state = curr_state;
-        servo_duty = ANGLE_0DEG;
+        servo_duty = ANGLE_150DEG;
 
         case (curr_state)
             IDLE : begin
@@ -75,7 +75,7 @@ module DISPENSE_FSM (
                 else        
                     next_state = IDLE;
 
-                servo_duty = ANGLE_0DEG;
+                servo_duty = ANGLE_150DEG;
             end
             PUSH : begin
                 if (push_timer == CYCLES_600MS) 
@@ -83,7 +83,7 @@ module DISPENSE_FSM (
                 else
                     next_state = PUSH;
 
-                servo_duty = ANGLE_150DEG;
+                servo_duty = ANGLE_0DEG;
             end
             SETTLE : begin
                 if (settle_timer == CYCLES_1S) 
@@ -91,7 +91,7 @@ module DISPENSE_FSM (
                 else
                     next_state = SETTLE;
 
-                servo_duty = ANGLE_0DEG;
+                servo_duty = ANGLE_150DEG;
             end
             WAIT_RELEASE : begin
                 if (!enable) 
@@ -99,7 +99,7 @@ module DISPENSE_FSM (
                 else
                     next_state = WAIT_RELEASE;
 
-                servo_duty = ANGLE_0DEG;
+                servo_duty = ANGLE_150DEG;
             end
             default : ;
         endcase
